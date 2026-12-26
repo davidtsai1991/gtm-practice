@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WJMMTSZR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTM practice page</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px}
+  input,button{font:inherit;padding:8px;margin:4px 0}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WJMMTSZR"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<h1>GTM practice page</h1>
+<p>Use made-up data only. Nothing typed here is saved by this page.</p>
+
+<h2>Button click</h2>
+<button id="demo-button" class="cta">Request a demo</button>
+
+<h2>Link clicks</h2>
+<p><a href="https://example.com/">Outbound link</a></p>
+<p><a href="#whitepaper">Download whitepaper (internal link)</a></p>
+
+<h2 id="whitepaper">Form</h2>
+<form id="lead-form">
+  <input type="email" name="email" placeholder="test@example.com" required>
+  <button type="submit">Submit</button>
+</form>
+<p id="thanks" hidden>Thanks, form submitted.</p>
+
+<script>
+  // Sends a custom event to the data layer when the form is submitted
+  document.getElementById('lead-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'lead_form_submit', form_id: 'lead-form' });
+    document.getElementById('thanks').hidden = false;
+  });
+</script>
+</body>
+</html>
